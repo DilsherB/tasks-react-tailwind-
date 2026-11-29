@@ -1,17 +1,47 @@
 "use client";
 import React, { useState } from "react";
 import { items } from "./data";
+import { resume } from "react-dom/server";
 
 function Interactive() {
-  const [sort, setSort] = useState({ column: null, direction: "↑" });
+  const [sort, setSort] = useState({
+    column: null,
+    directionIcon: "↑",
+    direction: "asc",
+  });
   const handleSort = (column) => {
     setSort((prev) => ({
       column,
-      direction: prev.column === column && prev.direction === "↑" ? "↓" : "↑",
+      directionIcon:
+        prev.column === column && prev.directionIcon === "↑" ? "↓" : "↑",
     }));
   };
+
+  const getSortedValues = (item, column) => {
+    if (column === "total price") {
+      return item.unitPrice * item.quantity;
+    }
+    return item[column];
+  };
+
+  const sortedItems = [...items].sort((a, b) => {
+    if (!sort.column) return 0;
+    const valueA = getSortedValues(a, sort.column);
+    const valueB = getSortedValues(b, sort.column);
+    let result;
+    if (typeof valueA === "string" && typeof valueB === "string") {
+      result = valueA.localeCompare(valueB, undefined, {
+        numeric: true,
+        sensitivity: "base",
+      });
+    } else {
+      result = valueA - valueB;
+    }
+    return sort.directionIcon === "↑" ? result : -result;
+  });
+
   const getSortedIcon = (column) =>
-    (sort.column === column ? sort.direction : "↕");
+    sort.column === column ? sort.directionIcon : "↕";
 
   return (
     <table className="w-full border-collapse border border-slate-300 text-left text-sm px-2">
@@ -20,10 +50,8 @@ function Interactive() {
           <th className="border border-slate-300 px-4 py-3 text-xl font-bold">
             #
             <span
-              onClick={() => handleSort("#")}
               className="ml-2 cursor-pointer"
             >
-              {getSortedIcon("#")}
             </span>
           </th>
           <th className="border border-slate-300 px-4 py-3 text-xl font-bold">
@@ -92,7 +120,7 @@ function Interactive() {
         </tr>
       </thead>
       <tbody>
-        {items.map((item, index) => (
+        {sortedItems.map((item, index) => (
           <tr key={item.id} className="border border-b-2">
             <td className="border border-slate-300 px-4">{index + 1}</td>
             <td className="border border-slate-300 px-4 whitespace-nowrap">
