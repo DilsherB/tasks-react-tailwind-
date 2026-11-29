@@ -1,0 +1,126 @@
+"use client";
+import React, { useState } from "react";
+import { items } from "./data";
+
+function Interactive() {
+  const [sort, setSort] = useState({ column: null, direction: "↑" });
+  const handleSort = (column) => {
+    setSort((prev) => ({
+      column,
+      direction: prev.column === column && prev.direction === "↑" ? "↓" : "↑",
+    }));
+  };
+  const getSortedIcon = (column) =>
+    (sort.column === column ? sort.direction : "↕");
+
+  return (
+    <table className="w-full border-collapse border border-slate-300 text-left text-sm px-2">
+      <thead className="bg-slate-400">
+        <tr>
+          <th className="border border-slate-300 px-4 py-3 text-xl font-bold">
+            #
+            <span
+              onClick={() => handleSort("#")}
+              className="ml-2 cursor-pointer"
+            >
+              {getSortedIcon("#")}
+            </span>
+          </th>
+          <th className="border border-slate-300 px-4 py-3 text-xl font-bold">
+            ID
+            <span
+              onClick={() => handleSort("id")}
+              className="ml-2 cursor-pointer"
+            >
+              {getSortedIcon("id")}
+            </span>
+          </th>
+          <th className="border border-slate-300 px-4 py-3 text-xl font-bold">
+            Name
+            <span
+              onClick={() => handleSort("name")}
+              className="ml-2 cursor-pointer"
+            >
+              {getSortedIcon("name")}
+            </span>
+          </th>
+          <th className="border border-slate-300 px-4 py-3 text-xl font-bold">
+            Category
+            <span
+              onClick={() => handleSort("category")}
+              className="ml-2 cursor-pointer"
+            >
+              {getSortedIcon("category")}
+            </span>
+          </th>
+          <th className="border border-slate-300 px-4 py-3 text-xl font-bold">
+            Status
+            <span
+              onClick={() => handleSort("status")}
+              className="ml-2 cursor-pointer"
+            >
+              {getSortedIcon("status")}
+            </span>
+          </th>
+          <th className="border border-slate-300 px-4 py-3 text-xl font-bold">
+            Quantity
+            <span
+              onClick={() => handleSort("quantity")}
+              className="ml-2 cursor-pointer"
+            >
+              {getSortedIcon("quantity")}
+            </span>
+          </th>
+          <th className="border border-slate-300 px-4 py-3 text-xl font-bold">
+            Unit Price
+            <span
+              onClick={() => handleSort("unitPrice")}
+              className="ml-2 cursor-pointer"
+            >
+              {getSortedIcon("unitPrice")}
+            </span>
+          </th>
+          <th className="border border-slate-300 px-4 py-3 text-xl font-bold">
+            Total Price
+            <span
+              onClick={() => handleSort("total price")}
+              className="cursor-pointer"
+            >
+              {getSortedIcon("total price")}
+            </span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {items.map((item, index) => (
+          <tr key={item.id} className="border border-b-2">
+            <td className="border border-slate-300 px-4">{index + 1}</td>
+            <td className="border border-slate-300 px-4 whitespace-nowrap">
+              {item.id}
+            </td>
+            <td className="border border-slate-300 px-4 whitespace-nowrap">
+              {item.name}
+            </td>
+            <td className="border border-slate-300 px-4 text-center align-middle">
+              {item.category}
+            </td>
+            <td className="border border-slate-300 px-4 text-center align-middle whitespace-nowrap">
+              {item.status}
+            </td>
+            <td className="border border-slate-300 px-4 text-center align-middle">
+              {item.quantity}
+            </td>
+            <td className="border border-slate-300 px-4 text-center align-middle">
+              {item.unitPrice}
+            </td>
+            <td className="border border-slate-300 px-4 text-center align-middle">
+              {item.unitPrice * item.quantity}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+export default Interactive;
