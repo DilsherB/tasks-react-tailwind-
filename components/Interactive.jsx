@@ -90,11 +90,17 @@ function Interactive() {
             type="search"
             name="search"
             id="search"
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-3 text-sm shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-28 text-sm shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
             placeholder="Search items..."
             value={searchString}
             onChange={(e) => setSearchString(e.target.value)}
           />
+          <span
+            aria-live="polite"
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600"
+          >
+            {filteredItems.length} {filteredItems.length === 1 ? "match" : "matches"}
+          </span>
         </label>
         <label htmlFor="search-field" className="flex items-center gap-2 text-sm font-medium">
           <span className="whitespace-nowrap text-slate-400">Search in</span>
