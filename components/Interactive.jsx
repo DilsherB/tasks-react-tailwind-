@@ -6,14 +6,13 @@ import { resume } from "react-dom/server";
 function Interactive() {
   const [sort, setSort] = useState({
     column: null,
-    directionIcon: "↑",
-    direction: "asc",
+    direction: "↑",
   });
   const handleSort = (column) => {
     setSort((prev) => ({
       column,
-      directionIcon:
-        prev.column === column && prev.directionIcon === "↑" ? "↓" : "↑",
+      direction:
+        prev.column === column && prev.direction === "↑" ? "↓" : "↑",
     }));
   };
 
@@ -37,11 +36,11 @@ function Interactive() {
     } else {
       result = valueA - valueB;
     }
-    return sort.directionIcon === "↑" ? result : -result;
+    return sort.direction === "↑" ? result : -result;
   });
 
   const getSortedIcon = (column) =>
-    sort.column === column ? sort.directionIcon : "↕";
+    sort.column === column ? sort.direction : "↕";
 
   return (
     <table className="w-full border-collapse border border-slate-300 text-left text-sm px-2">
